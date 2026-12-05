@@ -15,7 +15,7 @@ export function organizationJsonLd() {
     "@type": "Organization",
     "@id": `${origin}/#organization`,
     name: "Musnad Tech",
-    alternateName: "مسند للتقنية",
+    alternateName: "مسند تك",
     url: origin,
     logo: new URL("/brand/logo-light.png", origin).href,
     // Only verified official profiles; do not publish guessed social accounts.
@@ -31,7 +31,7 @@ export function websiteJsonLd(locale: string) {
     "@id": `${origin}/#website`,
     url: origin,
     name: "Musnad Tech",
-    alternateName: "مسند للتقنية",
+    alternateName: "مسند تك",
     inLanguage: locale,
     publisher: { "@id": `${origin}/#organization` },
   };

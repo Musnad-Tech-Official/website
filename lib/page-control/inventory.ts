@@ -23,7 +23,7 @@ export const MASTER_PAGE_INVENTORY: PageControlItem[] = [
     id: "about",
     path: "/about",
     titleEn: "About Musnad",
-    titleAr: "عن مسند للتقنية",
+    titleAr: "عن مسند تك",
     family: "marketing",
     status: "live",
     showInNavbar: true,

@@ -49,8 +49,8 @@
     },
     "capabilities": {
       "eyebrow": "WHAT WE DO",
-      "heading": "Capabilities, not a feature list",
-      "description": "We work across the full product lifecycle — from discovery to operations. These are outcomes we deliver, not a stack of tools.",
+      "heading": "Our engineering services",
+      "description": "We help you design, develop and operate software that fits your project's needs.",
       "viewAll": "View all",
       "learnMore": "Learn more",
       "services": {
@@ -100,8 +100,8 @@
     },
     "projects": {
       "eyebrow": "SELECTED WORK",
-      "heading": "Projects that prove capability",
-      "description": "Real case studies with measurable outcomes. Browse the full catalog for search, filters, and demos.",
+      "heading": "Our projects",
+      "description": "Explore our published projects and their technical details.",
       "viewAll": "View all",
       "featured": "Featured",
       "liveDemo": "Live demo available",
@@ -126,8 +126,8 @@
     },
     "team": {
       "eyebrow": "THE STUDIO",
-      "heading": "Engineers who care about the craft",
-      "description": "A small, senior team. Meet the people behind the work.",
+      "heading": "Meet our team",
+      "description": "The people behind our software solutions.",
       "viewAll": "View all",
       "members": {
         "layla": {
@@ -253,9 +253,9 @@
       }
     },
     "finalCta": {
-      "badge": "We respond within two business days",
+      "badge": "Get in touch",
       "heading": "Have a project in mind?",
-      "description": "Tell us what you're building. We respond within two business days — no sales theatre.",
+      "description": "Tell us about your project and requirements so we can discuss the next steps.",
       "primaryCta": "Start a project inquiry",
       "secondaryCta": "Careers"
     }
@@ -302,8 +302,8 @@
   },
   "Hero": {
     "titlePrefix": "Musnad Tech",
-    "titleSuffix": "for Thoughtful Web, Mobile & Enterprise Systems",
-    "description": "We architect and engineer high-performance web platforms, mobile apps, desktop solutions, and robust accounting & enterprise systems built for scale and reliability.",
+    "titleSuffix": "Software for web, mobile and business",
+    "description": "We build web and mobile applications, accounting systems and business software, from understanding your needs to launch and ongoing development.",
     "discussProject": "Discuss Your Project",
     "github": "GitHub"
   },
@@ -366,7 +366,7 @@
       "breadcrumbLabel": "Breadcrumbs",
       "eyebrow": "ABOUT MUSNAD TECH",
       "title": "A studio built on\nproof, not promises.",
-      "subtitle": "We started Musnad Tech to do software engineering the way we believe it should be done — rigorous, honest, and accountable to outcomes."
+      "subtitle": "From Taiz, Yemen, we develop software solutions for business needs."
     },
     "missionVision": {
       "missionTitle": "Our mission",
@@ -425,39 +425,13 @@
       }
     },
     "story": {
-      "title": "How we got here",
-      "p1": "Musnad Tech was founded in Riyadh in 2021 by a small group of senior engineers who had spent a decade building software at scale — and who were tired of the gap between what teams promise and what actually ships. We started the studio to do software engineering the way we believed it should be done: rigorous, honest, and accountable to outcomes you can verify.",
-      "p2": "From the first commit, we made a deliberate choice: bilingual-first, by default. Arabic and English are not translations bolted on at the end — they are first-class in our interfaces, our documentation, and our process. That same instinct shapes everything we ship. We publish case studies with real metrics, write RFCs for the hard decisions, open-source the tools we depend on, and stay honest about what worked and what didn't. Proof over claims is not a tagline; it is how we operate."
+      "title": "Our story",
+      "p1": "Musnad Tech is a software company based in Taiz, Yemen, developing web and mobile applications and digital systems for businesses.",
+      "p2": "We believe good software starts with understanding the needs of users and businesses. We aim to build clear, maintainable solutions that can evolve over time."
     },
     "milestones": {
       "title": "Milestones",
-      "items": {
-        "2021": {
-          "year": "2021",
-          "title": "Musnad Tech founded",
-          "description": "Started as a two-person studio in Riyadh."
-        },
-        "2022": {
-          "year": "2022",
-          "title": "First regulated client portal",
-          "description": "Shipped Rakeen — our first bilingual, compliant product."
-        },
-        "2023": {
-          "year": "2023",
-          "title": "Open-source Naft",
-          "description": "Released Naft Deploy, our deployment tool for small teams."
-        },
-        "2024": {
-          "year": "2024",
-          "title": "Streaming analytics at scale",
-          "description": "Delivered Sahim — 48k events/min with sub-200ms queries."
-        },
-        "2025": {
-          "year": "2025",
-          "title": "AI practice & eval-first RAG",
-          "description": "Formalized our AI integration practice around evals and honesty."
-        }
-      }
+      "items": {}
     },
     "cta": {
       "badge": "We respond within two business days",
@@ -1208,7 +1182,7 @@
         },
         "remoteFriendly": {
           "title": "Remote-friendly",
-          "description": "Riyadh is home base. We work remotely across the region with deliberate async hours and weekly demos."
+          "description": "We are based in Taiz, Yemen. Work arrangements are specified for each advertised role."
         }
       }
     },
@@ -1229,16 +1203,16 @@
         "fullTime": "Full-time"
       },
       "locations": {
-        "riyadhRemote": "Riyadh / Remote",
+        "riyadhRemote": "Taiz / Remote",
         "remote": "Remote",
-        "riyadh": "Riyadh"
+        "riyadh": "Taiz"
       },
       "modes": {
         "hybrid": "Hybrid",
         "remote": "Remote",
         "onSite": "On-site"
       },
-      "noPositions": "No open positions found for the selected filter."
+      "noPositions": "There are no open positions at the moment."
     },
     "finalCta": {
       "badge": "Responses within two business days",
@@ -1366,7 +1340,7 @@
   "Faq": {
     "title": "Frequently Asked Questions",
     "metaTitle": "Frequently Asked Questions — Musnad Tech",
-    "metaDescription": "Quick answers about working with Musnad Tech, our engagement models, Riyadh base, account requirements, and inquiry process.",
+    "metaDescription": "Answers about working with Musnad Tech, our services, our base in Taiz, Yemen, and how to contact us.",
     "breadcrumb": {
       "home": "Home",
       "faq": "FAQ",
@@ -1393,7 +1367,7 @@
         "title": "Company",
         "q1": {
           "question": "Where is Musnad Tech based?",
-          "answer": "Musnad Tech is based in Riyadh, Saudi Arabia, serving clients across the Kingdom and GCC, with seamless remote collaboration capabilities for regional and international engagements."
+          "answer": "Musnad Tech is based in Taiz, Yemen. Contact us to discuss your project requirements."
         },
         "q2": {
           "question": "Is your work open source?",

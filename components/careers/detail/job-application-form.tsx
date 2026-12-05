@@ -13,7 +13,7 @@ export function JobApplicationForm({ className = "" }: JobApplicationFormProps) 
   const t = useTranslations("JobDetail.common.form");
   const locale = useLocale();
   const subject = encodeURIComponent(
-    locale === "ar" ? "طلب توظيف - مسند للتقنية" : "Job application - Musnad Tech"
+    locale === "ar" ? "طلب توظيف - مسند تك" : "Job application - Musnad Tech"
   );
 
   return (

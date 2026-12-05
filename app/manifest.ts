@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Musnad Tech | مسند للتقنية",
+    name: "Musnad Tech | مسند تك",
     short_name: "Musnad",
     description: "Empowering Next-Generation Digital Experiences | تمكين تجارب رقمية متطورة للجيل القادم",
     start_url: "/",
@@ -18,7 +18,7 @@ export default function manifest(): MetadataRoute.Manifest {
         type: "image/x-icon",
       },
       {
-        src: "/brand/logo-light.png",
+        src: "/brand/icon-512.png",
         sizes: "512x512",
         type: "image/png",
       },
