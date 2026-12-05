@@ -217,7 +217,10 @@ test("SEO endpoints bypass locale redirects while localized pages retain middlew
 test("structured data covers website, breadcrumbs, projects, services, team, faq, jobs, and contact", () => {
   const website = websiteJsonLd("en");
   assert.equal(website["@type"], "WebSite");
-  assert.equal(website.name, "Musnad Tech");
+  assert.equal(website.name, "مسند تك");
+  assert.equal(website.alternateName, "Musnad Tech");
+  assert.equal(websiteJsonLd("ar").name, website.name);
+  assert.equal(websiteJsonLd("ar").alternateName, website.alternateName);
   assert.equal(website.inLanguage, "en");
 
   const breadcrumbs = breadcrumbsJsonLd([
@@ -314,6 +317,11 @@ test("production fallback domain and public organization links are real", () => 
     assert.equal(config.getSiteUrl().origin, "https://musnadtech.com");
   });
   const organization = loadTs("lib/seo/structured-data.ts").organizationJsonLd();
+  assert.equal(organization.name, "مسند تك");
+  assert.equal(organization.alternateName, "Musnad Tech");
+  assert.equal(organization.address.addressLocality, "Taiz");
+  assert.equal(organization.address.addressCountry, "YE");
+  assert.ok(organization.logo.endsWith("/brand/icon-512.png"));
   assert.ok(organization.sameAs.includes("https://github.com/Musnad-Tech-Official"));
   assert.ok(!organization.sameAs.some((url) => url.includes("github.com/musnad-tech")));
 });
@@ -377,4 +385,19 @@ test("sitemap lists active database-backed jobs, including new slugs, and respec
     assert.ok(!entries.some((entry) => entry.url.endsWith(`/${locale}/careers/machine-learning-engineer`)));
     assert.ok(entries.some((entry) => entry.url.endsWith(`/${locale}/careers/new-job-from-dashboard`)));
   }
+});
+
+
+test("Arabic and English homepage search metadata identify the same Yemeni brand", () => {
+  const ar = JSON.parse(readFileSync(resolve(testDirectory, "../messages/ar.json"), "utf8"));
+  const en = JSON.parse(readFileSync(resolve(testDirectory, "../messages/en.json"), "utf8"));
+  assert.match(ar.SEO.homeTitle, /^مسند تك/);
+  assert.match(ar.SEO.homeDescription, /شركة برمجيات يمنية/);
+  assert.match(ar.SEO.homeDescription, /Musnad Tech/);
+  assert.doesNotMatch(ar.SEO.homeDescription, /تعز/);
+  assert.match(en.SEO.homeDescription, /Yemeni software company/);
+  assert.match(en.SEO.homeDescription, /مسند تك/);
+  assert.doesNotMatch(en.SEO.homeDescription, /Taiz/);
+  assert.equal(ar.Hero.description, ar.SEO.homeDescription);
+  assert.equal(en.Hero.description, en.SEO.homeDescription);
 });
