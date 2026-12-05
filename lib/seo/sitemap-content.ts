@@ -27,16 +27,17 @@ export async function getSitemapContent(): Promise<SitemapContent> {
     }
   }
 
-  const [articles, projects, services, team, settings] = await Promise.all([
+  const [articles, projects, services, team, jobs, settings] = await Promise.all([
     readRows<SitemapContentRow>("articles", "slug,updated_at", ["status", "published"]),
     readRows<SitemapContentRow>("projects", "slug,updated_at", ["status", "published"]),
     readRows<SitemapContentRow>("services", "slug,updated_at", ["is_active", true]),
     readRows<SitemapContentRow>("team_members", "slug,updated_at", ["is_active", true]),
+    readRows<SitemapContentRow>("career_jobs", "slug,updated_at", ["is_active", true]),
     readRows<SitemapPageSetting>("page_settings", "path,status"),
   ]);
 
   return {
-    articles, projects, services, team,
+    articles, projects, services, team, jobs,
     pages: [...MASTER_PAGE_INVENTORY.map(({ path, status }) => ({ path, status })), ...settings]
       .filter((page, index, pages) => pages.findLastIndex((item) => item.path === page.path) === index),
   };

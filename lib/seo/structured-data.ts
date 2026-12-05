@@ -128,7 +128,6 @@ export function personJsonLd(member: TeamMember, locale: string) {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "@id": `${url}#profile`,
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
     url,
     inLanguage: locale,
     mainEntity: {
