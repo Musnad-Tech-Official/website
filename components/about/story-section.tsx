@@ -2,14 +2,6 @@ import { useTranslations } from "next-intl";
 import type { StorySectionProps } from "./about-types";
 import { cn } from "@/lib/utils";
 
-/**
- * StorySection ("How we got here")
- *
- * NOTE: The narrative paragraphs rendered here represent reference UI fixtures
- * derived from the design mockup (02-about.png). As instructed by project governance,
- * unverified origin claims are maintained as frontend layout copy and are not certified
- * as verified corporate records.
- */
 export function StorySection({ className = "", data }: StorySectionProps) {
   const t = useTranslations("About.story");
 

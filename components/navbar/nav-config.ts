@@ -51,7 +51,7 @@ export const DEFAULT_NAV_LABELS: Required<NavLabels> = {
 };
 
 export const ARABIC_NAV_LABELS: Required<NavLabels> = {
-  brandName: "مسند للتقنية",
+  brandName: "مسند تك",
   contactCta: "تواصل معنا",
   signIn: "تسجيل الدخول",
   signUp: "إنشاء حساب",

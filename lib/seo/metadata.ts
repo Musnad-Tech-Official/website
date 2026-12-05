@@ -44,7 +44,7 @@ export function createPageMetadata({
       title,
       description: cleanDescription,
       url,
-      siteName: "Musnad Tech",
+      siteName: locale === "ar" ? "مسند تك" : "Musnad Tech",
       locale: locale === "ar" ? "ar_YE" : "en_US",
       alternateLocale: [locale === "ar" ? "en_US" : "ar_YE"],
       images,

@@ -9,7 +9,7 @@
  * In accordance with repository content integrity rules, only verified,
  * approved company contact information is included:
  * - Email: hello@musnad.tech (from Footer.contactEmail & messages/en.json)
- * - Location: Riyadh, Saudi Arabia (from Footer.location & messages/en.json)
+ * - Location: Taiz, Yemen (from Footer.location & messages/en.json)
  * - Response commitment: within two business days (from messages/en.json About.cta.badge)
  * - Official social profiles: X, LinkedIn, GitHub (from footer-config.ts)
  *
@@ -55,7 +55,7 @@ export interface ContactFormPayload {
 export const CONTACT_INFO_EN: ContactInfoData = {
   email: "hello@musnad.tech",
   emailHref: "mailto:hello@musnad.tech",
-  location: "Riyadh, Saudi Arabia",
+  location: "Taiz, Yemen",
   responseCommitment: "Responses within two business days",
   responseDescription: "We respond to every inquiry personally.",
   methods: [
@@ -71,7 +71,7 @@ export const CONTACT_INFO_EN: ContactInfoData = {
       id: "address",
       type: "address",
       label: "ADDRESS",
-      value: "Riyadh, Saudi Arabia",
+      value: "Taiz, Yemen",
       iconName: "map-pin",
     },
   ],
@@ -80,7 +80,7 @@ export const CONTACT_INFO_EN: ContactInfoData = {
 export const CONTACT_INFO_AR: ContactInfoData = {
   email: "hello@musnad.tech",
   emailHref: "mailto:hello@musnad.tech",
-  location: "الرياض، المملكة العربية السعودية",
+  location: "تعز، اليمن",
   responseCommitment: "نرد خلال يومي عمل",
   responseDescription: "نقوم بالرد على كل استفسار بشكل شخصي.",
   methods: [
@@ -96,7 +96,7 @@ export const CONTACT_INFO_AR: ContactInfoData = {
       id: "address",
       type: "address",
       label: "العنوان",
-      value: "الرياض، المملكة العربية السعودية",
+      value: "تعز، اليمن",
       iconName: "map-pin",
     },
   ],

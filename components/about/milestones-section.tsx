@@ -1,32 +1,12 @@
 import { useTranslations } from "next-intl";
-import { MILESTONES } from "./about-data";
 import type { MilestonesSectionProps } from "./about-types";
 import { cn } from "@/lib/utils";
 
-/**
- * MilestonesSection
- *
- * NOTE: The milestone records displayed here represent layout mock fixtures
- * derived from reference mockup `02-about.png`. They reflect known company projects
- * (Sahim, Naft, Rakeen) mapped to a chronological UI progression and are classified
- * as frontend mock content pending verified corporate documentation.
- */
 export function MilestonesSection({ className = "", milestones }: MilestonesSectionProps) {
   const t = useTranslations("About.milestones");
 
-  const items = milestones && milestones.length > 0
-    ? milestones.map((m) => ({
-        id: m.id,
-        year: m.year,
-        title: m.title,
-        description: m.description,
-      }))
-    : MILESTONES.map((item) => ({
-        id: item.id,
-        year: t(`items.${item.id}.year`),
-        title: t(`items.${item.id}.title`),
-        description: t(`items.${item.id}.description`),
-      }));
+  const items = milestones ?? [];
+  if (items.length === 0) return null;
 
   return (
     <section

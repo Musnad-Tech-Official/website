@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
   const keywords = keywordsStr ? keywordsStr.split(/[,،]/).map((k) => k.trim()).filter(Boolean) : undefined;
   return {
     metadataBase: getSiteUrl(),
-    title: { default: t("homeTitle"), template: "%s | Musnad Tech" },
+    title: { default: t("homeTitle"), template: locale === "ar" ? "%s | مسند تك" : "%s | Musnad Tech" },
     description: t("homeDescription"),
     keywords,
     applicationName: "Musnad Tech",
@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
     manifest: "/manifest.webmanifest",
     icons: {
       icon: [{ url: "/favicon.ico", sizes: "any" }],
-      apple: [{ url: "/brand/logo-light.png", sizes: "180x180", type: "image/png" }],
+      apple: [{ url: "/brand/icon-180.png", sizes: "180x180", type: "image/png" }],
     },
     verification: {
       google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,

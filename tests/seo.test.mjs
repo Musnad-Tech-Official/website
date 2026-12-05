@@ -139,7 +139,7 @@ test("hidden and maintenance routes receive noindex metadata", async () => {
 test("sitemap contains reciprocal locale URLs, real dates, and only available routes", () => {
   const entries = buildSitemap({
     articles: [{ slug: "مسند", updated_at: "2026-10-01T00:00:00Z" }],
-    projects: [{ slug: "project", updated_at: "invalid" }], services: [], team: [],
+    projects: [{ slug: "project", updated_at: "invalid" }], services: [], team: [], jobs: [],
     pages: [{ path: "/about", status: "maintenance" }, { path: "/faq", status: "hidden" }],
   });
   assert.equal(new Set(entries.map((entry) => entry.url)).size, entries.length);
@@ -195,7 +195,7 @@ test("sitemap queries are anonymous, filtered, and paginate beyond 1000 rows", a
   assert.equal(content.articles.length, 1001);
   assert.deepEqual(requests.find((request) => request.table === "articles").filter, ["status", "published"]);
   assert.deepEqual(requests.find((request) => request.table === "projects").filter, ["status", "published"]);
-  for (const table of ["services", "team_members"]) {
+  for (const table of ["services", "team_members", "career_jobs"]) {
     assert.deepEqual(requests.find((request) => request.table === table).filter, ["is_active", true]);
   }
   assert.ok(requests.every((request) => request.columns !== "*" && request.order === "id"));
@@ -241,6 +241,8 @@ test("structured data covers website, breadcrumbs, projects, services, team, faq
 
   const person = personJsonLd({ slug: "ahmed", nameEn: "Ahmed", nameAr: "أحمد", roleEn: "Lead", roleAr: "قائد", bioEn: "Bio", bioAr: "سيرة", image: "/ahmed.jpg", socialLinks: { github: "https://github.com/ahmed", linkedin: "https://linkedin.com/in/ahmed" } }, "en");
   assert.equal(person["@type"], "ProfilePage");
+  assert.ok(!Object.hasOwn(person, "mainEntityOfPage"));
+  assert.ok(person.url.endsWith("/en/team/ahmed"));
   assert.equal(person.mainEntity["@type"], "Person");
   assert.equal(person.mainEntity.name, "Ahmed");
   assert.deepEqual(person.mainEntity.sameAs, ["https://linkedin.com/in/ahmed", "https://github.com/ahmed"]);
@@ -268,6 +270,7 @@ test("sitemap entries include search-engine priorities and change frequencies", 
     projects: [{ slug: "project", updated_at: "2026-10-01T00:00:00Z" }],
     services: [{ slug: "service", updated_at: "2026-10-01T00:00:00Z" }],
     team: [{ slug: "member", updated_at: "2026-10-01T00:00:00Z" }],
+    jobs: [],
     pages: [],
   });
 
@@ -356,4 +359,22 @@ test("comments policies never allow unrestricted public moderation", () => {
   assert.doesNotMatch(commentsSection, /(?:USING|WITH CHECK)\s*\(true\)/i);
   assert.match(commentsSection, /status = 'approved'/);
   assert.match(commentsSection, /user_id = \(auth\.jwt\(\) ->> 'sub'\)/);
+});
+
+
+test("sitemap lists active database-backed jobs, including new slugs, and respects page settings", () => {
+  const input = { articles: [], projects: [], services: [], team: [], jobs: [
+    { slug: "design-engineer", updated_at: "2026-10-01T00:00:00Z" },
+    { slug: "new-job-from-dashboard" },
+    { slug: "machine-learning-engineer" },
+  ], pages: [{ path: "/careers/machine-learning-engineer", status: "hidden" }] };
+  const entries = buildSitemap(input);
+  for (const locale of ["en", "ar"]) {
+    const job = entries.find((entry) => entry.url.endsWith(`/${locale}/careers/design-engineer`));
+    assert.ok(job);
+    assert.equal(job.lastModified, "2026-10-01T00:00:00Z");
+    assert.ok(!entries.some((entry) => entry.url.endsWith(`/${locale}/careers/senior-backend-engineer`)));
+    assert.ok(!entries.some((entry) => entry.url.endsWith(`/${locale}/careers/machine-learning-engineer`)));
+    assert.ok(entries.some((entry) => entry.url.endsWith(`/${locale}/careers/new-job-from-dashboard`)));
+  }
 });

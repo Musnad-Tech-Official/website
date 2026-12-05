@@ -1,4 +1,5 @@
 import type { JobWorkMode } from "@/data/careers";
+import type { CareerJobRecord } from "@/lib/careers/types";
 
 export interface JobDetailConfig {
   slug: string;
@@ -58,12 +59,12 @@ export interface JobNiceToHaveProps {
 }
 
 export interface JobApplicationFormProps {
-  cvRequired: boolean;
+  cvRequired?: boolean;
   className?: string;
 }
 
 export interface OtherOpenPositionsProps {
-  otherPositionsSlugs: string[];
+  positions: CareerJobRecord[];
   locale?: string;
   className?: string;
 }

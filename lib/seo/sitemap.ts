@@ -5,8 +5,7 @@ import { languageAlternates, localizedUrl } from "./config";
 // Only implemented public routes; inventory placeholders are intentionally absent.
 export const PUBLIC_STATIC_PATHS = [
   "/", "/about", "/team", "/services", "/projects", "/blog", "/careers",
-  "/careers/senior-backend-engineer", "/careers/machine-learning-engineer",
-  "/careers/design-engineer", "/contact", "/faq", "/legal/privacy-policy",
+  "/contact", "/faq", "/legal/privacy-policy",
   "/legal/terms-of-service", "/legal/cookie-policy",
 ] as const;
 
@@ -17,6 +16,7 @@ export interface SitemapContent {
   projects: SitemapContentRow[];
   services: SitemapContentRow[];
   team: SitemapContentRow[];
+  jobs: SitemapContentRow[];
   pages: SitemapPageSetting[];
 }
 
@@ -24,7 +24,7 @@ export function buildSitemap(content: SitemapContent): MetadataRoute.Sitemap {
   const paths = new Map<string, string | undefined>(PUBLIC_STATIC_PATHS.map((path) => [path, undefined]));
   for (const [prefix, rows] of [
     ["blog", content.articles], ["projects", content.projects],
-    ["services", content.services], ["team", content.team],
+    ["services", content.services], ["team", content.team], ["careers", content.jobs],
   ] as const) {
     for (const row of rows) {
       if (!row.slug) continue;
