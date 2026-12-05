@@ -1,7 +1,7 @@
 {
   "SEO": {
-    "homeTitle": "Musnad Tech | Software Engineering, Platforms & AI",
-    "homeDescription": "Musnad Tech builds software products, scalable platforms, data solutions, and AI integrations. Explore our services, projects, and engineering insights.",
+    "homeTitle": "Musnad Tech – Yemeni Software & App Development Company",
+    "homeDescription": "Musnad Tech (مسند تك) is a Yemeni software company specializing in web and mobile application development, accounting systems, and business management solutions.",
     "signInTitle": "Sign In",
     "signUpTitle": "Create an Account",
     "socialTitle": "Engineering digital experiences.",
@@ -303,7 +303,7 @@
   "Hero": {
     "titlePrefix": "Musnad Tech",
     "titleSuffix": "Software for web, mobile and business",
-    "description": "We build web and mobile applications, accounting systems and business software, from understanding your needs to launch and ongoing development.",
+    "description": "Musnad Tech (مسند تك) is a Yemeni software company specializing in web and mobile application development, accounting systems, and business management solutions.",
     "discussProject": "Discuss Your Project",
     "github": "GitHub"
   },

@@ -14,10 +14,15 @@ export function organizationJsonLd() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${origin}/#organization`,
-    name: "Musnad Tech",
-    alternateName: "مسند تك",
+    name: "مسند تك",
+    alternateName: "Musnad Tech",
     url: origin,
-    logo: new URL("/brand/logo-light.png", origin).href,
+    logo: new URL("/brand/icon-512.png", origin).href,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Taiz",
+      addressCountry: "YE",
+    },
     // Only verified official profiles; do not publish guessed social accounts.
     sameAs: ["https://github.com/Musnad-Tech-Official"],
   };
@@ -30,8 +35,8 @@ export function websiteJsonLd(locale: string) {
     "@type": "WebSite",
     "@id": `${origin}/#website`,
     url: origin,
-    name: "Musnad Tech",
-    alternateName: "مسند تك",
+    name: "مسند تك",
+    alternateName: "Musnad Tech",
     inLanguage: locale,
     publisher: { "@id": `${origin}/#organization` },
   };
