@@ -95,3 +95,13 @@ test("FAQ copy is sourced only from published database records", () => {
   assert.match(actions, /FAQ topics are unavailable/);
   assert.match(actions, /FAQ questions are unavailable/);
 });
+
+
+test("empty public content never resurrects mock milestones or invented project ratings", () => {
+  assert.doesNotMatch(source("components/about/milestones-section.tsx"), /MILESTONES\.map/);
+  assert.match(source("components/about/milestones-section.tsx"), /if \(items\.length === 0\) return null/);
+  assert.doesNotMatch(source("lib/projects/actions.ts"), /rating:[^\n]*(?:4\.8|5\.0)/);
+  assert.doesNotMatch(source("components/admin/projects/project-editor-modal.tsx"), /rating: 5\.0/);
+  assert.doesNotMatch(source("components/careers/detail/job-detail-template.tsx"), /getJobDetailConfig/);
+  assert.match(source("app/[locale]/careers/[slug]/page.tsx"), /getCareerJobBySlugAction\(slug\)/);
+});

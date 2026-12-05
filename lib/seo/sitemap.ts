@@ -9,12 +9,6 @@ export const PUBLIC_STATIC_PATHS = [
   "/legal/terms-of-service", "/legal/cookie-policy",
 ] as const;
 
-// Career detail pages currently have three implemented routes. Include a job
-// only when it has both an implemented route and an active public DB record.
-const IMPLEMENTED_CAREER_SLUGS = new Set([
-  "senior-backend-engineer", "machine-learning-engineer", "design-engineer",
-]);
-
 export interface SitemapContentRow { slug: string; updated_at?: string | null }
 export interface SitemapPageSetting { path: string; status: string }
 export interface SitemapContent {
@@ -30,17 +24,11 @@ export function buildSitemap(content: SitemapContent): MetadataRoute.Sitemap {
   const paths = new Map<string, string | undefined>(PUBLIC_STATIC_PATHS.map((path) => [path, undefined]));
   for (const [prefix, rows] of [
     ["blog", content.articles], ["projects", content.projects],
-    ["services", content.services], ["team", content.team],
+    ["services", content.services], ["team", content.team], ["careers", content.jobs],
   ] as const) {
     for (const row of rows) {
       if (!row.slug) continue;
       paths.set(`/${prefix}/${encodeURIComponent(row.slug)}`, row.updated_at || undefined);
-    }
-  }
-
-  for (const job of content.jobs) {
-    if (IMPLEMENTED_CAREER_SLUGS.has(job.slug)) {
-      paths.set(`/careers/${encodeURIComponent(job.slug)}`, job.updated_at || undefined);
     }
   }
 

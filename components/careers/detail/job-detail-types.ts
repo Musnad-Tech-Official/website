@@ -59,7 +59,7 @@ export interface JobNiceToHaveProps {
 }
 
 export interface JobApplicationFormProps {
-  cvRequired: boolean;
+  cvRequired?: boolean;
   className?: string;
 }
 

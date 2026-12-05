@@ -362,10 +362,10 @@ test("comments policies never allow unrestricted public moderation", () => {
 });
 
 
-test("sitemap lists only active jobs with implemented detail routes and respects page settings", () => {
+test("sitemap lists active database-backed jobs, including new slugs, and respects page settings", () => {
   const input = { articles: [], projects: [], services: [], team: [], jobs: [
     { slug: "design-engineer", updated_at: "2026-10-01T00:00:00Z" },
-    { slug: "unimplemented-job" },
+    { slug: "new-job-from-dashboard" },
     { slug: "machine-learning-engineer" },
   ], pages: [{ path: "/careers/machine-learning-engineer", status: "hidden" }] };
   const entries = buildSitemap(input);
@@ -375,6 +375,6 @@ test("sitemap lists only active jobs with implemented detail routes and respects
     assert.equal(job.lastModified, "2026-10-01T00:00:00Z");
     assert.ok(!entries.some((entry) => entry.url.endsWith(`/${locale}/careers/senior-backend-engineer`)));
     assert.ok(!entries.some((entry) => entry.url.endsWith(`/${locale}/careers/machine-learning-engineer`)));
-    assert.ok(!entries.some((entry) => entry.url.endsWith(`/${locale}/careers/unimplemented-job`)));
+    assert.ok(entries.some((entry) => entry.url.endsWith(`/${locale}/careers/new-job-from-dashboard`)));
   }
 });

@@ -1,7 +1,6 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { getJobDetailConfig } from "./job-detail-data";
 import { JobDetailIntro } from "./job-detail-intro";
 import { JobResponsibilities } from "./job-responsibilities";
 import { JobRequirements } from "./job-requirements";
@@ -16,8 +15,6 @@ export async function JobDetailTemplate({
   slug,
   locale,
 }: JobDetailTemplateProps) {
-  const config = getJobDetailConfig(slug);
-  if (!config) notFound();
   const [job, openJobs] = await Promise.all([
     getCareerJobBySlugAction(slug),
     getCareerJobsAction(false),
@@ -79,9 +76,7 @@ export async function JobDetailTemplate({
         {/* Right Column: Sticky Application Form */}
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-24">
-            <JobApplicationForm
-              cvRequired={config.cvRequired}
-            />
+            <JobApplicationForm />
           </div>
         </div>
       </div>

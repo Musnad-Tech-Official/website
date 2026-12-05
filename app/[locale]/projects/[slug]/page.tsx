@@ -139,7 +139,7 @@ export default async function ProjectDetailPage({
       featured: p.featured,
       liveDemo: Boolean(p.liveDemoUrl),
       technologies: p.technologies,
-      rating: p.rating || 5.0,
+      rating: p.rating,
       reviewCount: p.reviewCount || 0,
       gradient: p.gradient,
       completed: true,
